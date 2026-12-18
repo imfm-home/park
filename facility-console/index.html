@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>시설관리 | 관리자</title>
+<link rel="stylesheet" href="./admin.css">
+</head>
+<body>
+<header class="top"><a href="../index.html">🌳 공원관리 시스템</a><span>시설 운영 관리</span></header>
+<main class="wrap">
+<section id="login-view" class="login-card">
+  <p class="eyebrow">FACILITY CONSOLE</p><h1>관리자 로그인</h1>
+  <form id="login-form">
+    <label>아이디<input id="username" autocomplete="username" required value="park1"></label>
+    <label>비밀번호<input id="password" type="password" autocomplete="current-password" required></label>
+    <p id="login-error" class="error" aria-live="polite"></p>
+    <button class="primary">로그인</button>
+  </form>
+</section>
+<section id="admin-view" hidden>
+  <div class="heading"><div><p class="eyebrow">ADMINISTRATION</p><h1>관리자 대시보드</h1><p class="muted">수정한 데이터는 GitHub 저장소에 자동 반영됩니다.</p></div><button id="logout" class="secondary">로그아웃</button></div>
+  <nav class="tabs">
+    <button class="tab active" data-tab="facilities">시설물 관리</button>
+    <button class="tab" data-tab="notices">공지사항</button>
+    <button class="tab" data-tab="audit">수정 이력</button>
+  </nav>
+  <section id="panel-facilities" class="panel">
+    <div class="toolbar"><input id="search" placeholder="공원명·시설물명 검색"><button id="add" class="primary">시설물 추가</button><button id="save-facilities" class="secondary">GitHub 저장</button></div>
+    <p id="facility-status" class="muted">데이터를 불러오는 중입니다.</p>
+    <div class="table-wrap"><table><thead><tr><th>공원 종류</th><th>공원명</th><th>분류</th><th>시설물명</th><th>수량</th><th>관리</th></tr></thead><tbody id="facility-rows"></tbody></table></div>
+    <form id="facility-form" class="edit-form" hidden>
+      <h2 id="form-title">시설물 등록</h2><input type="hidden" id="edit-index">
+      <div class="fields">
+        <label>공원 종류<input id="f-type" required></label><label>공원명<input id="f-park" required></label>
+        <label class="wide">주소<input id="f-address"></label><label>設시설 분류<input id="f-category" required></label>
+        <label>시설물명<input id="f-name" required></label><label>수량<input id="f-quantity" type="number" min="0" step="1"></label>
+        <label>제조사<input id="f-maker"></label><label class="wide">사용방법·안전수칙<textarea id="f-usage" rows="4"></textarea></label>
+        <label class="wide">안내 이미지 URL<input id="f-image" type="url" placeholder="https://..."></label>
+      </div>
+      <div class="actions"><button class="primary">입력 반영</button><button type="button" id="cancel-edit" class="secondary">취소</button></div>
+    </form>
+  </section>
+  <section id="panel-notices" class="panel" hidden>
+    <form id="notice-form" class="notice-form">
+      <label>제목<input id="notice-title" required></label><label>게시일<input id="notice-date" type="date" required></label>
+      <label class="wide">내용<textarea id="notice-body" rows="3"></textarea></label><button class="primary">공지 추가</button>
+    </form>
+    <div class="toolbar"><button id="save-notices" class="secondary">공지사항 GitHub 저장</button><span id="notice-status" class="muted"></span></div>
+    <div id="notice-list"></div>
+  </section>
+  <section id="panel-audit" class="panel" hidden><button id="refresh-audit" class="secondary">이력 새로고침</button><div id="audit-list"></div></section>
+</section>
+</main>
+<script src="./admin.js"></script>
+</body></html>
