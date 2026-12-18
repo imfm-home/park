@@ -6,9 +6,11 @@
     "category": "운동시설",
     "facilityName": "허리돌리기",
     "quantity": "",
-    "manufacturer": "KLS",
+    "manufacturer": "KLS1",
     "lat": null,
-    "lon": null
+    "lon": null,
+    "usage": "",
+    "imageUrl": ""
   },
   {
     "parkType": "어린이공원",
