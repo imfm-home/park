@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>공원 및 이용시설 관리</title><link rel="stylesheet" href="./styles.css"></head>
+<body>
+<header class="site-header"><div class="header-inner">
+<a class="brand" href="./index.html"><span class="brand-mark">🌳</span><span><b>공원관리 시스템</b><small>공원 및 이용시설 안내</small></span></a>
+<div class="header-copy"><b>시민과 함께하는 쾌적한 공원</b><small>공원 정보와 이용시설 현황을 확인하세요.</small></div>
+</div></header>
+<nav class="nav"><div class="nav-inner">
+<a href="#home" data-page="home" class="nav-link active">홈</a><a href="#map" data-page="map" class="nav-link">지도정보</a><a href="#steps" data-page="steps" class="nav-link">단계별 이용시설물 현황</a>
+</div></nav>
+<main class="container">
+<section id="page-home" class="page active">
+<div class="hero"><div><span class="eyebrow">PARK INFORMATION</span><h1>우리 동네 공원,<br>한눈에 확인하세요.</h1><p>공원 종류부터 개별 이용시설까지 단계별로 살펴볼 수 있습니다.</p><a class="button button-light" href="#steps" data-page="steps">시설물 찾아보기 <span>→</span></a></div><div class="hero-art">🌲<span>🌳</span>🌿</div></div>
+<div class="stat-grid" id="stats"></div>
+<div class="section-head"><div><span class="eyebrow">PARK CATEGORY</span><h2>공원 종류</h2></div><p>종류를 선택하면 해당 공원 목록을 확인할 수 있습니다.</p></div>
+<div id="type-cards" class="type-grid"></div>
+
+<div class="section-head"><div><span class="eyebrow">NOTICE</span><h2>공지사항</h2></div><span class="muted">관리자 등록 공지</span></div>
+<div id="notice-list" class="notice-list"></div>
+</section>
+<section id="page-map" class="page">
+<div class="page-title"><span class="eyebrow">LOCATION</span><h1>지도정보</h1><p>공원을 선택하고 주소 및 위치 안내를 확인하세요.</p></div>
+<div class="map-toolbar panel"><input id="map-search" class="search" placeholder="공원명 또는 주소 검색"><span class="muted" id="map-status">주소를 좌표로 변환해 지도에 표시합니다.</span></div><div class="map-layout"><aside class="panel"><h3>공원 목록</h3><div id="map-park-list" class="map-park-list"></div></aside><div class="panel map-panel"><div id="park-map" role="application" aria-label="공원 위치 지도"></div><div id="map-detail" class="map-selected-info">공원 마커를 선택하면 주소와 시설물 현황을 확인할 수 있습니다.</div></div></div><p class="helper">※ 지도에 주소를 표시하려면 Kakao Developers에서 JavaScript 키를 발급받고 등록 도메인을 설정해야 합니다. 일부 주소가 불완전하면 위치 변환에 실패할 수 있습니다.</p>
+</section>
+<section id="page-steps" class="page">
+<div class="page-title"><span class="eyebrow">FACILITY GUIDE</span><h1>단계별 이용시설물 현황</h1><p>① 공원 종류 → ② 공원 선택 → ③ 시설 분류 → ④ 개별 시설물 순서로 선택하세요.</p></div>
+<div class="step-flow" id="step-flow">
+<div class="step-panel"><div class="step-heading"><span>1단계</span><b>공원 종류</b></div><div id="step-types" class="choice-list"></div></div>
+<div class="step-panel"><div class="step-heading"><span>2단계</span><b>공원 선택 및 관리현황</b></div><input id="step-park-search" class="search full compact" placeholder="공원명 검색"><div id="step-parks" class="choice-list scroll-list"></div></div>
+<div class="step-panel"><div class="step-heading"><span>3단계</span><b>이용시설 현황</b></div><div id="step-categories" class="choice-list"></div></div>
+<div class="step-panel"><div class="step-heading"><span>4단계</span><b>시설물 목록</b></div><div id="step-items" class="item-detail"></div></div>
+</div>
+</section>
+</main>
+<div class="modal-backdrop hidden" id="facility-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="facility-modal"><button class="modal-close" id="modal-close" aria-label="닫기">×</button><span class="eyebrow">FACILITY GUIDE</span><h2 id="modal-title">시설물명</h2><div id="modal-content"></div></div></div>
+<footer><div class="container footer-inner"><span>공원관리 시스템</span><span>공원 및 이용시설 현황 안내</span></div></footer>
+<script src="./config.js"></script><script src="./app.js"></script></body></html>
